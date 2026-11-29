@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261129-2">
+  <link rel="stylesheet" href="styles.css?v=20261129-3">
 </head>
 <body>
   <div class="page-glow page-glow--one"></div>
@@ -33,7 +33,7 @@
         <p class="hero-text">Проектирую, разворачиваю и сопровождаю ИТ-инфраструктуру и цифровые сервисы. За 3 года в образовательной организации прошёл путь от поддержки рабочих мест до эксплуатации Linux-серверов, Docker-приложений, сетей MikroTik/OpenWrt и собственных веб-систем.</p>
         <div class="hero-actions">
           <a class="button button--primary" href="#projects">Посмотреть проекты</a>
-          <a class="button button--ghost" href="mailto:nail@gilmut.ru">Написать на почту</a>
+          <button class="button button--ghost" type="button" data-copy-email data-default-label="Скопировать почту">Скопировать почту</button>
         </div>
       </div>
 
@@ -193,7 +193,7 @@
         <p>Готов обсудить DevOps, Linux-инфраструктуру, сети, эксплуатацию сервисов и автоматизацию.</p>
       </div>
       <div class="contact-actions">
-        <a class="button button--light" href="mailto:nail@gilmut.ru">nail@gilmut.ru</a>
+        <button class="button button--light" type="button" data-copy-email data-default-label="nail@gilmut.ru">nail@gilmut.ru</button>
         <a class="button button--outline-light" href="https://t.me/anekirich" target="_blank" rel="noreferrer">Telegram @anekirich</a>
       </div>
     </section>
@@ -203,5 +203,33 @@
     <span>Наиль · системный администратор / DevOps-инженер</span>
     <span>Россия · 2026</span>
   </footer>
+  <script>
+    const email = 'nail@gilmut.ru';
+
+    async function copyEmail(button) {
+      try {
+        await navigator.clipboard.writeText(email);
+      } catch {
+        const field = document.createElement('textarea');
+        field.value = email;
+        field.setAttribute('readonly', '');
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.appendChild(field);
+        field.select();
+        document.execCommand('copy');
+        field.remove();
+      }
+
+      button.textContent = 'Почта скопирована ✓';
+      window.setTimeout(() => {
+        button.textContent = button.dataset.defaultLabel;
+      }, 2200);
+    }
+
+    document.querySelectorAll('[data-copy-email]').forEach((button) => {
+      button.addEventListener('click', () => copyEmail(button));
+    });
+  </script>
 </body>
 </html>
